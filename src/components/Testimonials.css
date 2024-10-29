@@ -1,0 +1,31 @@
+/* .testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+} */
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(250px, 1fr)
+  ); /* Responsive grid */
+  gap: 2rem; /* Adjust gap as needed */
+}
+
+/* Medium Screen (md) */
+@media (min-width: 768px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(350px, 1fr)
+    ); /* Adjust minmax as needed */
+  }
+}
+
+/* Large Screen (lg) */
+@media (min-width: 1024px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr); /* Three equal columns */
+  }
+}

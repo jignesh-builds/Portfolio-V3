@@ -37,13 +37,60 @@ import { MdMailOutline } from 'react-icons/md';
 import { TbApi, TbBrandReactNative } from 'react-icons/tb';
 import { useAtom } from 'jotai';
 import { themeAtom } from './ThemeSwitcher';
+import Testimonials from './Testimonials';
 
 const techStack = [
   "Javascript", "React", "React Native", "NodeJs", "ExpressJs", "Mysql", "PostgreSQL", "Sequelize ORM",
   "AWS", "Azure", "RESTful APIs", "MUI", "React Native Paper", "Tailwind CSS", "TypeScript", "React Router", "Redux", "NextJs"
 ];
 
-const Portfolio = () => {
+const testimonials = [
+  {
+    quote: "Jignesh did a very good job. Good communication, work hard. I recommend him.",
+    author: "Jean Laforge",
+    rating: "5 stars",
+    project: "binancecryptopunks.co"
+  },
+  {
+    quote: "Jignesh is a well rounded developer. He helped us optimize our database and helped us with several front-end bugs. Highly recommend.",
+    author: "Moises Nai",
+    rating: "5 stars",
+    project: "Leafnet"
+  },
+  {
+    quote: "This provider was a pleasure to work with. He intuitively knew what I wanted and delivered on time and as expected.",
+    author: "Rick",
+    rating: "5 stars",
+    project: "rickmerriman.com"
+  },
+  {
+    quote: "Jignesh displayed his expertise in Ajax, he is a dependable resource. I recommend him. will hire him again in the future. All the best!",
+    author: "Praveen",
+    rating: "5 stars",
+    project: "live.able"
+  },
+  {
+    quote: "Jignesh delivered good work on this CodeIgniter project and I am happy with his work. His communication was fine and he was able to finish the project in a timely manner. Will be hiring him again for future projects.",
+    author: "Pankaj Biswas",
+    rating: "5 stars",
+    project: "Weborbit Solutions Private Limited"
+  },
+  {
+    quote: "Excellent and quick provider. Willing to make small changes as things come up. A pleasure to work with.",
+    author: "Rick merriman",
+    rating: "5 stars",
+    project: "rickmerriman.com"
+  },
+  {
+    quote: "Completed the project without a hitch. Very satisfied.",
+    author: "James",
+    rating: "5 stars",
+    project: "https://rickmerriman.com/pretty-woman-art/"
+  }
+];
+
+
+const PortfolioTwo = () => {
   const [theme] = useAtom(themeAtom);
   const [isVisible, setIsVisible] = useState(false);
   // eslint-disable-next-line no-unused-vars
@@ -126,8 +173,10 @@ const Portfolio = () => {
         </div>
       </section>
 
+
+
       {/* Tech Stack Section */}
-      <section className="py-20" id="div_skills"> {/* Added ID for navigation */}
+      <section className="min-h-screen flex py-20" id="div_skills"> {/* Added ID for navigation */}
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold mb-8">.my_tech_stack()</h2>
           <p className={`mb-8 max-w-2xl mx-auto ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Tools and weapons I use..</p>
@@ -152,8 +201,14 @@ const Portfolio = () => {
         </div>
       </section>
 
+      {/* Testimonials Section */}
+      <Testimonials
+        testimonials={testimonials}
+        isDark={isDark} // or true for dark mode
+      />
+
       {/* Projects Section */}
-      <section id="work" className={`py-20 ${isDark ? 'bg-zinc-900/50' : 'bg-gray-100'
+      <section id="work" className={`min-h-screen py-20 ${isDark ? 'bg-zinc-900/50' : 'bg-gray-100'
         }`}>
         <div className="container mx-auto px-6">
           <h2 className="text-3xl font-bold mb-12">Featured Projects</h2>
@@ -182,7 +237,7 @@ const Portfolio = () => {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20">
+      <section id="contact" className=" min-h-screen  py-20">
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold mb-8">Let's Connect</h2>
           <p className={`mb-8 max-w-2xl mx-auto ${isDark ? 'text-gray-400' : 'text-gray-600'
@@ -213,4 +268,4 @@ const Portfolio = () => {
   );
 };
 
-export default Portfolio;
+export default PortfolioTwo;

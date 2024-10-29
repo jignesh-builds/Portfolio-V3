@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import './App.css'
 // import Portfolio from './components/Portfolio'
-import Portfolio from './components/PortfolioTwo'
+import PortfolioTwo from './components/PortfolioTwo'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-      <Portfolio />
+      <PortfolioTwo />
     </>
   )
 }
