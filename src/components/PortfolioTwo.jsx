@@ -37,7 +37,7 @@ import { MdMailOutline } from 'react-icons/md';
 import { TbApi, TbBrandReactNative } from 'react-icons/tb';
 import { useAtom } from 'jotai';
 import { themeAtom } from './ThemeSwitcher';
-import Testimonials from './Testimonials';
+import Testimonials from './TestimonialsOLD';
 
 const techStack = [
   "Javascript", "React", "React Native", "NodeJs", "ExpressJs", "Mysql", "PostgreSQL", "Sequelize ORM",
@@ -89,14 +89,12 @@ const testimonials = [
   }
 ];
 
-
 const PortfolioTwo = () => {
   const [theme] = useAtom(themeAtom);
   const [isVisible, setIsVisible] = useState(false);
   // eslint-disable-next-line no-unused-vars
   const [isDark, setIsDark] = useState(true);
   const [isHovered, setIsHovered] = useState({}); // Initialize isHovered as an empty object
-
 
   useEffect(() => {
     setIsVisible(true);
@@ -128,7 +126,7 @@ const PortfolioTwo = () => {
       {/* Navigation */}
 
       {/* Hero Section */}
-      <section className="min-h-screen flex items-center pt-20">
+      <section id="div_hero" data-section="div_hero" className="min-h-screen flex items-center pt-20">
         <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
           <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
             }`}>
@@ -173,10 +171,8 @@ const PortfolioTwo = () => {
         </div>
       </section>
 
-
-
       {/* Tech Stack Section */}
-      <section className="min-h-screen flex py-20" id="div_skills"> {/* Added ID for navigation */}
+      <section id="div_skills" data-section="div_skills" className="min-h-screen flex py-20" id="div_skills"> {/* Added ID for navigation */}
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold mb-8">.my_tech_stack()</h2>
           <p className={`mb-8 max-w-2xl mx-auto ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Tools and weapons I use..</p>
@@ -208,7 +204,7 @@ const PortfolioTwo = () => {
       />
 
       {/* Projects Section */}
-      <section id="work" className={`min-h-screen py-20 ${isDark ? 'bg-zinc-900/50' : 'bg-gray-100'
+      <section id="work" data-section="work" className={`min-h-screen py-20 ${isDark ? 'bg-zinc-900/50' : 'bg-gray-100'
         }`}>
         <div className="container mx-auto px-6">
           <h2 className="text-3xl font-bold mb-12">Featured Projects</h2>
@@ -237,7 +233,7 @@ const PortfolioTwo = () => {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className=" min-h-screen  py-20">
+      <section id="contact" data-section="contact" className=" min-h-screen  py-20">
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold mb-8">Let's Connect</h2>
           <p className={`mb-8 max-w-2xl mx-auto ${isDark ? 'text-gray-400' : 'text-gray-600'
