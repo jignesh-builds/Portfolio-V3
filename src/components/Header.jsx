@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-scroll';
 import { useMediaQuery } from 'react-responsive';
 import { useAtom } from 'jotai';
-import ThemeSwitcher from './ThemeSwitcher';
 import { themeStateAtom } from '../lib/atoms';
 
 const navigationLinks = () => {
@@ -81,7 +80,6 @@ const Header = () => {
           </Link>
         ))}
       </nav>
-      <ThemeSwitcher />
     </header>
   );
 };
