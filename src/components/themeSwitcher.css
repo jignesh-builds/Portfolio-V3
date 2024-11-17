@@ -1,0 +1,51 @@
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  position: relative;
+  background-color: #8e9396;
+  width: 80px;
+  height: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.7s ease;
+  background: radial-gradient(circle, #fff 0, #a8ebfb 100%);
+}
+
+input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  /* background-color: #000; */
+  border-radius: 50%;
+  transform: scale(0.8);
+  transition: all 0.5s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  background: linear-gradient(
+    130deg,
+    #ffc851 0,
+    #fff0a4 45%,
+    #ffc851 45%,
+    #fcb045 100%
+  );
+  border: solid 0.1rem #ff9b04;
+}
+
+input[type="checkbox"]:checked::before {
+  background-color: #fff;
+  left: 35px;
+  top: 2px;
+  position: absolute;
+  width: 33px;
+  height: 33px;
+  transform: translate(calc(2.7rem - 100%)) rotate(180deg);
+  background-image: url("./public/images/moon.svg");
+  border: solid 0.1rem gray;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #0984e3;
+  background: radial-gradient(circle, #d5d5d5 0, #525065 100%);
+}

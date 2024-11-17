@@ -1,4 +1,3 @@
-import React from 'react';
 import './Testimonials.css';
 
 const Testimonials = ({ isDark, testimonials }) => {
@@ -9,7 +8,7 @@ const Testimonials = ({ isDark, testimonials }) => {
           <h2 className="text-3xl font-bold mb-8 text-left">Nice Things People Have Said</h2>
         </div>
         <div className="w-2/3 testimonials-grid">
-          {testimonials.map((testimonial, index) => (
+          {testimonials?.map((testimonial, index) => (
             <div
               key={index}
               className={`relative p-6 rounded-lg border-2 overflow-hidden flex flex-col justify-between ${isDark ? 'border-white' : 'border-black'}`}

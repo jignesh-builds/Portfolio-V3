@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
+/* eslint-disable no-unused-vars */
+import React, { useState, useEffect } from 'react';
 // const chars = '&#*+%?£@§$';
 
 
@@ -6,7 +7,11 @@ const TextScramble = () => {
   const [display, setDisplay] = useState('');
   const finalText = 'Jignesh';
   // const chars = '!<>-_\\/[]{}—=+*^?#________';
-  const chars = '&#*+%?£@§$';
+  // const chars = '&#*+%?£@§$';
+  // const chars = '4a69676e657368';
+  const chars = '&#*+%?£@§$€£¥₣₹';
+  // const chars = '§$€£¥₣₹';
+
 
   useEffect(() => {
     let timeout;

@@ -36,7 +36,7 @@ import TextScramble from './TextScramble';
 import { MdMailOutline } from 'react-icons/md';
 import { TbApi, TbBrandReactNative } from 'react-icons/tb';
 import { useAtom } from 'jotai';
-import Testimonials from './TestimonialsOLD';
+import Testimonials from './Testimonials';
 import { themeStateAtom } from '../lib/atoms';
 import ThemeSwitcher from './ThemeSwitcher';
 
@@ -94,11 +94,11 @@ const testimonials = [
 const PortfolioTwo = () => {
   const [theme] = useAtom(themeStateAtom);
   const [isVisible, setIsVisible] = useState(false);
-  const [isHovered, setIsHovered] = useState({}); // Initialize isHovered as an empty object
+  const [isHovered, setIsHovered] = useState({});
 
   useEffect(() => {
     console.log('theme : ', theme);
-  }, [theme])
+  }, [theme]);
 
   useEffect(() => {
     setIsVisible(true);
@@ -120,7 +120,7 @@ const PortfolioTwo = () => {
     <div className={`min-h-screen transition-colors duration-300 ${theme === 'dark'
       ? 'bg-gradient-to-br from-zinc-900 to-black text-white'
       : 'bg-gradient-to-br from-gray-100 to-white text-zinc-900'
-      }`}>
+      }`} style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace' }}>
 
       {/* Navigation */}
       <Header />
@@ -135,17 +135,16 @@ const PortfolioTwo = () => {
             }`}>
             <div className="space-y-6">
               <div className={`font-mono ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                _hello_world()
+                _hello_you()
               </div>
               <h1 className="text-5xl font-bold space-y-2">
                 <span className="block">I&apos;m <span className={theme === 'dark' ? 'text-white' : 'text-black'}>
                   <TextScramble /></span>,
                 </span>
-                {/* <span className="block">You can call me <span className="font-bold">RJ</span>.</span> */}
               </h1>
               <p className={`text-lg ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-                Full-stack Engineer with 5 years of experience and a tech enthusiast with fluency in
-                <span className="font-semibold"> JavaScript and PHP Tech Stack</span>.
+                Full-stack Engineer experienced with every phase of the software development lifecycle.
+                <span className="font-semibold"> JavaScript Tech Stack</span>.
               </p>
               <div className="flex gap-4">
                 <a href="https://github.com" target="_blank" rel="noopener noreferrer"
@@ -154,11 +153,11 @@ const PortfolioTwo = () => {
                 </a>
                 <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
                   className="p-2 hover:text-gray-500 transition-colors">
-                  <FaLinkedinIn size={24} /> {/* Use FaLinkedinIn from react-icons/fa */}
+                  <FaLinkedinIn size={24} />
                 </a>
                 <a href="mailto:contact@example.com"
                   className="p-2 hover:text-gray-500 transition-colors">
-                  <FaEnvelope size={24} /> {/* Use FaEnvelope from react-icons/fa */}
+                  <FaEnvelope size={24} />
                 </a>
               </div>
             </div>
@@ -175,10 +174,10 @@ const PortfolioTwo = () => {
       </section>
 
       {/* Tech Stack Section */}
-      <section id="div_skills" data-section="div_skills" className="min-h-screen flex py-20"> {/* Added ID for navigation */}
+      <section id="div_skills" data-section="div_skills" className="min-h-screen flex py-20">
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold mb-8">.my_tech_stack()</h2>
-          <p className={`mb-8 max-w-2xl mx-auto ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Tools and weapons I use..</p>
+          <p className={`mb-8 max-w-2xl mx-auto ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Tools and weapons I use.. 🥷</p>
           <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {techStack.map((tech) => (
               <div
@@ -203,7 +202,7 @@ const PortfolioTwo = () => {
       {/* Testimonials Section */}
       <Testimonials
         testimonials={testimonials}
-        isDark={theme === 'dark'} // or true for dark mode
+        isDark={theme === 'dark'}
       />
 
       {/* Projects Section */}
@@ -223,10 +222,10 @@ const PortfolioTwo = () => {
                 </p>
                 <div className="flex gap-4 mt-4">
                   <a href="#" className="hover:text-gray-500 flex items-center gap-2 transition-colors">
-                    Live Demo <FaExternalLinkAlt size={16} /> {/* Use FaExternalLinkAlt */}
+                    Live Demo <FaExternalLinkAlt size={16} />
                   </a>
                   <a href="#" className="hover:text-gray-500 flex items-center gap-2 transition-colors">
-                    Source <FaGithub size={16} /> {/* Use FaGithub */}
+                    Source <FaGithub size={16} />
                   </a>
                 </div>
               </div>

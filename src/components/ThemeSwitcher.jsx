@@ -1,23 +1,37 @@
-import { atom, useAtom } from 'jotai';
-
-export const themeAtom = atom('dark'); // Initial theme is 'dark'
+import { useAtom } from 'jotai';
+import { themeStateAtom } from '../lib/atoms';
+// import { useRef, useState } from 'react';
+import './themeSwitcher.css'
 
 const ThemeSwitcher = () => {
-  const [theme, setTheme] = useAtom(themeAtom);
+  const [theme, setTheme] = useAtom(themeStateAtom);
+  // const buttonRef = useRef(null);
+  // const [isChecked, setIsChecked] = useState(false);
 
   const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-    // Optional: Apply theme to document root for global styles
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
     document.documentElement.classList.remove(theme);
-    document.documentElement.classList.add(theme === 'dark' ? 'light' : 'dark');
-    localStorage.setItem('theme', theme === 'dark' ? 'light' : 'dark');
+    document.documentElement.classList.add(newTheme);
+    localStorage.setItem('theme', newTheme);
+
+    // Simple rolling animation using CSS classes
+    // buttonRef.current.classList.toggle('rolling');
+    setTimeout(() => {
+      // buttonRef.current.classList.remove('rolling');
+    }, 1000); // Remove rolling class after 1 second
   };
 
   return (
-    <button onClick={toggleTheme} aria-label="Toggle Dark Mode">
-      {/* Replace with your preferred icons */}
-      {theme === 'dark' ? '☀️' : '🌙'}
-    </button>
+    <label className="relative inline-block w-20 h-10 cursor-pointer">
+      <input
+        type="checkbox"
+        // className="hidden"
+        checked={theme === 'dark'}
+        // onChange={() => setIsChecked(!isChecked)}
+        onChange={toggleTheme}
+      />
+    </label>
   );
 };
 

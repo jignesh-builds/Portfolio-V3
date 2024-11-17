@@ -1,11 +1,11 @@
 - show online floting green animated button
-- rolling sun and moon for day and night button
 - theme must me choosen based on day and night
 
-- testimonials
-  nice things people have said
+- Active componnt Button will be opposite color, rounded pill, i mean if About is selected then background color wil be black for white theme, font color white ,etc.
 
-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+- font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+
+✅ - rolling sun and moon for day and night button
 
 - SOME INFO (first row small fonts)
   ABOUT ME (second row big fonts)

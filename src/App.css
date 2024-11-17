@@ -6,6 +6,9 @@ body {
   margin: 0;
   padding: 0;
   scroll-behavior: smooth;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    Liberation Mono, Courier New, monospace;
+  font-variant: small-caps;
 }
 
 #root {
@@ -49,3 +52,20 @@ body {
 .read-the-docs {
   color: #888;
 } */
+
+/* Apply to code snippets or technical content */
+.code-snippet,
+.technical-content {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Apply to tables or lists that require fixed-width alignment */
+.table-content,
+.list-content {
+  font-family: Liberation Mono, Courier New, monospace;
+}
+
+/* Fallback for any other monospace needs */
+.generic-monospace {
+  font-family: monospace;
+}

@@ -18,7 +18,9 @@ const Header = () => {
   const [activeSection, setActiveSection] = useState(null);
   const [scrollPosition, setScrollPosition] = useState(0);
   const sectionRefs = useRef([]);
-  const [theme, setTheme] = useAtom(themeStateAtom); // Access the setter function
+  const [theme] = useAtom(themeStateAtom);
+  const navRef = useRef(null);
+  const gliderRef = useRef(null);
 
   const handleScroll = () => {
     const position = window.scrollY || document.documentElement.scrollTop;
@@ -49,19 +51,38 @@ const Header = () => {
     };
 
     updateSectionRefs();
-
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const textColorClass = theme === 'dark' ? 'text-white' : 'text-black'; // Determine text color based on theme
+  const textColorClass = theme === 'dark' ? 'text-white' : 'text-black';
+
+  const handleLinkClick = (id) => {
+    setActiveSection(id);
+  };
+
+  useEffect(() => {
+    const updateGliderPosition = () => {
+      const activeButton = navRef.current.querySelector('button.active');
+      if (activeButton && gliderRef.current) {
+        const rect = activeButton.getBoundingClientRect();
+        gliderRef.current.style.width = `${rect.width}px`;
+        gliderRef.current.style.left = `${rect.left}px`;
+      }
+    };
+
+    const observer = new MutationObserver(updateGliderPosition);
+    if (navRef.current) {
+      observer.observe(navRef.current, { childList: true, subtree: true });
+    }
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className={`fixed top-0 left-0 right-0 flex justify-center items-center px-4 py-2 md:px-[10%] md:py-8 z-50 transition-transform duration-1000 ${scrollPosition > 200 ? "scale-75 md:-translate-y-5" : "scale-100 md:translate-y-0"}`}>
-      <nav className="flex justify-center gap-2 md:gap-8 rounded-full backdrop-blur-2xl">
-        {navigationLinks().map(link => (
+      <nav className="relative flex justify-center gap-2 md:gap-8 rounded-full backdrop-blur-2xl" ref={navRef}>
+        <div className={`absolute bottom-0 left-0 h-2 transition-all duration-300 ease-out glider`} ref={gliderRef} />
+        {navigationLinks().map((link) => (
           <Link
             key={link.id}
             to={link.id}
@@ -71,11 +92,17 @@ const Header = () => {
             spy={true}
             activeClass="active"
             className="cursor-pointer"
+            onClick={() => handleLinkClick(link.id)}
           >
             <button
-              className={`uppercase px-4 py-2 md:px-6 md:py-4 text-xs md:text-base transition-colors duration-300 ${activeSection === link.id ? "bg-primary rounded-full border-2 border-secondary" : ""} ${textColorClass}`} // Apply textColorClass directly
+              className={`uppercase px-4 py-2 md:px-6 md:py-4 text-xs md:text-base transition-colors duration-300 rounded-full ${activeSection === link.id
+                ? theme === 'dark'
+                  ? 'bg-white text-black'
+                  : 'bg-black text-white'
+                : textColorClass
+                }`}
             >
-              {typeof link.name === "string" ? link.name : link.name}
+              {typeof link.name === 'string' ? link.name : link.name}
             </button>
           </Link>
         ))}

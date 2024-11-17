@@ -1,0 +1,33 @@
+.glider {
+  height: 2px; /* Adjust height as needed */
+  background-color: var(--primary); /* Use your theme variable */
+  z-index: 1; /* Ensure it's above the navigation links */
+  border-radius: 2px; /* Optional: Add rounded corners */
+}
+
+.glider.dark {
+  background-color: var(--white); /* Use your theme variable */
+}
+
+/* Add this to your existing styles or a new stylesheet */
+.active {
+  color: var(--primary); /* Or any color you prefer */
+}
+/* .sliding-indicator {
+  position: absolute;
+  bottom: 0;
+  height: 4px;
+  background-color: var(--primary);
+  transition: transform 0.3s ease, width 0.3s ease;
+}
+
+.nav-item {
+  position: relative;
+  display: inline-block;
+  padding: 0 1rem;
+}
+
+.nav-item.active .sliding-indicator {
+  width: 100%;
+  transform: translateX(0);
+} */
