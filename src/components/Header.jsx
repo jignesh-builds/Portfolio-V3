@@ -1,114 +1,227 @@
-import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-scroll';
-import { useMediaQuery } from 'react-responsive';
-import { useAtom } from 'jotai';
-import { themeStateAtom } from '../lib/atoms';
+import { useLayoutEffect, useRef, useState } from 'react'
 
-const navigationLinks = () => {
-  const isMobile = useMediaQuery({ maxWidth: 767 });
-  return [
-    { id: "div_hero", name: isMobile ? <span>About</span> : "About" },
-    { id: "div_skills", name: isMobile ? <span>Skills</span> : "Skills" },
-    { id: "work", name: isMobile ? <span>Projects</span> : "Projects" },
-    { id: "contact", name: isMobile ? <span>Contact</span> : "Contact" },
-  ];
-};
+const links = [
+  { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+]
+const scrollKeys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']
 
-const Header = () => {
-  const [activeSection, setActiveSection] = useState(null);
-  const [scrollPosition, setScrollPosition] = useState(0);
-  const sectionRefs = useRef([]);
-  const [theme] = useAtom(themeStateAtom);
-  const navRef = useRef(null);
-  const gliderRef = useRef(null);
+export default function Header() {
+  const [activeSection, setActiveSection] = useState('')
+  const [compact, setCompact] = useState(false)
+  const headerRef = useRef(null)
+  const navRef = useRef(null)
 
-  const handleScroll = () => {
-    const position = window.scrollY || document.documentElement.scrollTop;
-    setScrollPosition(position);
-    checkActiveSection(position);
-  };
+  useLayoutEffect(() => {
+    const header = headerRef.current
+    const nav = navRef.current
+    const root = document.documentElement
+    const headings = links.map(({ id }) => document.getElementById(id)).reverse()
+    const targets = [...headings, document.getElementById('main')]
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let pending = null
+    let settleTimer = 0
+    let historyFrame = 0
+    let clearance = 0
+    let highlightFrame = 0
+    let highlightPosition = 0
+    let selectedSection = ''
+    let initialized = false
 
-  const checkActiveSection = (scrollPos) => {
-    let currentActive = null;
-    for (const section of sectionRefs.current) {
-      const { offsetTop, offsetHeight, id } = section;
-      if (scrollPos >= offsetTop - 100 && scrollPos < offsetTop + offsetHeight - 100) {
-        currentActive = id;
-        break;
+    function selectSection(id, animate) {
+      if (id === selectedSection) return
+      selectedSection = id
+      setActiveSection(id)
+      window.cancelAnimationFrame(highlightFrame)
+
+      const target = Math.max(0, links.findIndex((link) => link.id === id))
+      const from = highlightPosition
+
+      function place(position) {
+        highlightPosition = position
+        nav.style.setProperty('--pill-position', position)
       }
+
+      if (!animate || from === target) {
+        place(target)
+        return
+      }
+
+      const started = window.performance.now()
+      function step(now) {
+        // Closed-form critically damped response, starting at the current position.
+        const elapsed = Math.max(0, now - started) / 1000
+        const time = 17 * elapsed
+        const remaining = (1 + time) * Math.exp(-time)
+        if (remaining <= 0.002) {
+          place(target)
+          return
+        }
+        place(target + (from - target) * remaining)
+        highlightFrame = window.requestAnimationFrame(step)
+      }
+      highlightFrame = window.requestAnimationFrame(step)
     }
-    setActiveSection(currentActive);
-  };
 
-  useEffect(() => {
-    const updateSectionRefs = () => {
-      try {
-        sectionRefs.current = Array.from(document.querySelectorAll("[data-section]"));
-        checkActiveSection(window.scrollY || document.documentElement.scrollTop);
-      } catch (error) {
-        console.error("Error updating section refs:", error);
-      }
-    };
 
-    updateSectionRefs();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const textColorClass = theme === 'dark' ? 'text-white' : 'text-black';
-
-  const handleLinkClick = (id) => {
-    setActiveSection(id);
-  };
-
-  useEffect(() => {
-    const updateGliderPosition = () => {
-      const activeButton = navRef.current.querySelector('button.active');
-      if (activeButton && gliderRef.current) {
-        const rect = activeButton.getBoundingClientRect();
-        gliderRef.current.style.width = `${rect.width}px`;
-        gliderRef.current.style.left = `${rect.left}px`;
-      }
-    };
-
-    const observer = new MutationObserver(updateGliderPosition);
-    if (navRef.current) {
-      observer.observe(navRef.current, { childList: true, subtree: true });
+    function hashTarget(hash = window.location.hash) {
+      return targets.find(({ id }) => `#${id}` === hash)
     }
-    return () => observer.disconnect();
-  }, []);
+
+    function maxScroll() {
+      return Math.max(0, root.scrollHeight - window.innerHeight)
+    }
+
+    function destination(target) {
+      const top = window.scrollY + target.getBoundingClientRect().top - clearance
+      return Math.max(0, Math.min(top, maxScroll()))
+    }
+
+    function reached(target) {
+      return Math.abs(window.scrollY - destination(target)) <= 2
+    }
+
+    function updateNavigation() {
+      setCompact(window.scrollY > 200)
+      if (pending) return
+
+      const atEnd = window.scrollY > 0 && window.scrollY >= maxScroll() - 2
+      const heading = headings.find((item) => item.getBoundingClientRect().top <= clearance + 2)
+      selectSection(atEnd ? 'contact' : heading?.id ?? '', initialized && !reducedMotion.matches)
+    }
+
+    function finishNavigation() {
+      window.clearTimeout(settleTimer)
+      pending = null
+      updateNavigation()
+    }
+
+    function onScroll() {
+      updateNavigation()
+      if (!pending) return
+      window.clearTimeout(settleTimer)
+      settleTimer = window.setTimeout(finishNavigation, 180)
+    }
+
+    function onScrollEnd() {
+      if (pending && reached(pending)) finishNavigation()
+    }
+
+    function measureHeader() {
+      clearance = Math.ceil(header.getBoundingClientRect().height) + 12
+      root.style.setProperty('--header-clearance', `${clearance}px`)
+      updateNavigation()
+    }
+
+    function onClick(event) {
+      const link = event.target.closest('a[data-section-link]')
+      if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+      const hash = link.getAttribute('href')
+      const target = hashTarget(hash)
+      if (!target) return
+
+      event.preventDefault()
+      window.cancelAnimationFrame(historyFrame)
+      window.clearTimeout(settleTimer)
+      if (window.location.hash !== hash) window.history.pushState(null, '', hash)
+      target.focus({ preventScroll: true })
+
+      const instant = reducedMotion.matches || target.id === 'main'
+      pending = instant ? null : target
+      if (target.id !== 'main') selectSection(target.id, true)
+      window.scrollTo({ top: destination(target), behavior: instant ? 'instant' : 'smooth' })
+      if (!pending || reached(target)) finishNavigation()
+      else settleTimer = window.setTimeout(finishNavigation, 240)
+    }
+
+    function onHistory() {
+      interruptScroll()
+      window.cancelAnimationFrame(historyFrame)
+      historyFrame = window.requestAnimationFrame(() => {
+        const target = hashTarget()
+        if (target && !reached(target)) {
+          window.scrollTo({ top: destination(target), behavior: 'instant' })
+        }
+        updateNavigation()
+      })
+    }
+
+    function interruptScroll() {
+      if (!pending) return
+      window.scrollTo({ top: window.scrollY, behavior: 'instant' })
+      finishNavigation()
+    }
+
+    function onKeyDown(event) {
+      if (!scrollKeys.includes(event.key) || event.defaultPrevented) return
+      if (event.key === ' ' && event.target.closest('button, a, input, textarea, select, [contenteditable]')) return
+      interruptScroll()
+    }
+
+    const resizeObserver = new ResizeObserver(measureHeader)
+    resizeObserver.observe(header)
+    measureHeader()
+    const initialTarget = hashTarget()
+    if (initialTarget && !reached(initialTarget)) {
+      window.scrollTo({ top: destination(initialTarget), behavior: 'instant' })
+      updateNavigation()
+    }
+
+    initialized = true
+    document.addEventListener('click', onClick)
+    document.addEventListener('scrollend', onScrollEnd)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', measureHeader)
+    window.addEventListener('popstate', onHistory)
+    window.addEventListener('hashchange', onHistory)
+    window.addEventListener('wheel', interruptScroll, { passive: true })
+    window.addEventListener('touchmove', interruptScroll, { passive: true })
+    window.addEventListener('keydown', onKeyDown)
+    reducedMotion.addEventListener('change', interruptScroll)
+
+    return () => {
+      resizeObserver.disconnect()
+      root.style.removeProperty('--header-clearance')
+      window.clearTimeout(settleTimer)
+      window.cancelAnimationFrame(historyFrame)
+      window.cancelAnimationFrame(highlightFrame)
+      nav.style.removeProperty('--pill-position')
+      document.removeEventListener('click', onClick)
+      document.removeEventListener('scrollend', onScrollEnd)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', measureHeader)
+      window.removeEventListener('popstate', onHistory)
+      window.removeEventListener('hashchange', onHistory)
+      window.removeEventListener('wheel', interruptScroll)
+      window.removeEventListener('touchmove', interruptScroll)
+      window.removeEventListener('keydown', onKeyDown)
+      reducedMotion.removeEventListener('change', interruptScroll)
+    }
+  }, [])
 
   return (
-    <header className={`fixed top-0 left-0 right-0 flex justify-center items-center px-4 py-2 md:px-[10%] md:py-8 z-50 transition-transform duration-1000 ${scrollPosition > 200 ? "scale-75 md:-translate-y-5" : "scale-100 md:translate-y-0"}`}>
-      <nav className="relative flex justify-center gap-2 md:gap-8 rounded-full backdrop-blur-2xl" ref={navRef}>
-        <div className={`absolute bottom-0 left-0 h-2 transition-all duration-300 ease-out glider`} ref={gliderRef} />
-        {navigationLinks().map((link) => (
-          <Link
-            key={link.id}
-            to={link.id}
-            smooth={true}
-            duration={300}
-            offset={-80}
-            spy={true}
-            activeClass="active"
-            className="cursor-pointer"
-            onClick={() => handleLinkClick(link.id)}
-          >
-            <button
-              className={`uppercase px-4 py-2 md:px-6 md:py-4 text-xs md:text-base transition-colors duration-300 rounded-full ${activeSection === link.id
-                ? theme === 'dark'
-                  ? 'bg-white text-black'
-                  : 'bg-black text-white'
-                : textColorClass
-                }`}
-            >
-              {typeof link.name === 'string' ? link.name : link.name}
-            </button>
-          </Link>
+    <header className="site-header wrap" ref={headerRef} data-compact={compact}>
+      <a className="wordmark" href={import.meta.env.BASE_URL}>Jignesh R.</a>
+      <button className="theme-toggle" type="button" data-theme-toggle>
+        <span className="theme-light">Switch to light</span>
+        <span className="theme-dark">Switch to dark</span>
+        <span className="theme-orb" aria-hidden="true" />
+      </button>
+      <nav className="pill-nav" ref={navRef} aria-label="Main navigation" data-current={activeSection || 'work'}>
+        {links.map(({ id, label }) => (
+          <a href={`#${id}`} key={id} data-section-link aria-current={activeSection === id ? 'location' : undefined}>
+            {label}
+          </a>
         ))}
+        <span className="pill-mask" aria-hidden="true">
+          <span className="pill-mask-labels">
+            {links.map(({ id, label }) => <span key={id}>{label}</span>)}
+          </span>
+        </span>
       </nav>
     </header>
-  );
-};
-
-export default Header;
+  )
+}

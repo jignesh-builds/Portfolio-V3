@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SmartPharma360 Offline Billing | Jignesh R.</title>
+    <meta name="description" content="How I reconciled synced invoices in an offline pharmacy billing workflow." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SmartPharma360 Offline Billing | Jignesh R." />
+    <meta property="og:description" content="How I reconciled synced invoices in an offline pharmacy billing workflow." />
+    <link rel="icon" type="image/png" href="/j-50.png" />
+    <link rel="stylesheet" href="/src/portfolio.css" />
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href="../../">Jignesh R.</a>
+      <button class="theme-toggle" type="button" data-theme-toggle>
+        <span class="theme-light">Switch to light</span>
+        <span class="theme-dark">Switch to dark</span>
+        <span class="theme-orb" aria-hidden="true"></span>
+      </button>
+      <nav class="pill-nav" aria-label="Main navigation">
+        <a href="../../#work">Work</a>
+        <a href="../../#experience">Experience</a>
+        <a href="../../#contact">Contact</a>
+        <span class="pill-mask" aria-hidden="true">
+          <span class="pill-mask-labels">
+            <span>Work</span>
+            <span>Experience</span>
+            <span>Contact</span>
+          </span>
+        </span>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1" class="article wrap">
+      <header>
+        <p class="eyebrow">Retail operations · Engineering case study</p>
+        <h1>SmartPharma360 Offline Billing</h1>
+        <p class="lead">Keep the completed-invoice list accurate when an offline sale syncs to the ERP.</p>
+      </header>
+      <section>
+        <h2>The problem</h2>
+        <p>Pharmacy staff can record a sale while offline and sync it when the connection returns. A synced invoice could then appear twice in the completed list, making it difficult to tell whether the entries represented one sale or two.</p>
+      </section>
+      <section>
+        <h2>What I changed</h2>
+        <p>I worked on the reconciliation between local sale records and synced ERP invoices. Once a local sale is matched to its synced invoice, the completed list presents the sale once. The billing screen also refreshes the list when staff return to it.</p>
+        <p>I also worked on rendering completed-invoice PDFs offline so an operator could access invoices through the offline workflow.</p>
+      </section>
+      <section>
+        <h2>What I checked</h2>
+        <p>I traced the duplicate entries through the completed list using local sale records, ERP records, and sync logs. The reconciliation fix addresses how the completed list represents a synced sale. Submission retries are a separate part of the sync flow.</p>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <a href="../../#work">Back to selected work</a>
+    </footer>
+  </body>
+</html>

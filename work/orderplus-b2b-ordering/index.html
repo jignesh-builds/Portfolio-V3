@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrderPlus B2B Ordering | Jignesh R.</title>
+    <meta name="description" content="How I improved cart feedback and customer selection for pharmacy agents in OrderPlus." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="OrderPlus B2B Ordering | Jignesh R." />
+    <meta property="og:description" content="How I improved cart feedback and customer selection for pharmacy agents in OrderPlus." />
+    <link rel="icon" type="image/png" href="/j-50.png" />
+    <link rel="stylesheet" href="/src/portfolio.css" />
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href="../../">Jignesh R.</a>
+      <button class="theme-toggle" type="button" data-theme-toggle>
+        <span class="theme-light">Switch to light</span>
+        <span class="theme-dark">Switch to dark</span>
+        <span class="theme-orb" aria-hidden="true"></span>
+      </button>
+      <nav class="pill-nav" aria-label="Main navigation">
+        <a href="../../#work">Work</a>
+        <a href="../../#experience">Experience</a>
+        <a href="../../#contact">Contact</a>
+        <span class="pill-mask" aria-hidden="true">
+          <span class="pill-mask-labels">
+            <span>Work</span>
+            <span>Experience</span>
+            <span>Contact</span>
+          </span>
+        </span>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1" class="article wrap">
+      <header>
+        <p class="eyebrow">Pharmacy ordering · Engineering case study</p>
+        <h1>OrderPlus B2B Ordering</h1>
+        <p class="lead">Give pharmacy agents immediate cart feedback and keep each new order in the right customer context.</p>
+      </header>
+      <section>
+        <h2>The problem</h2>
+        <p>Agents search for products and build supplier-based carts for assigned pharmacies. After adding a product, an agent needs feedback before moving on. When starting another order, the customer selection needs to match that order.</p>
+      </section>
+      <section>
+        <h2>What I changed</h2>
+        <p>I added a confirmation with the product name and pack size as soon as the local cart updates. It appears before draft saving finishes, so an agent can see the item was added and continue ordering.</p>
+        <p>I updated when customer selection resets. Starting a new order clears the previous selection, and opening a saved cart restores the customer from the matching assignment.</p>
+      </section>
+      <section>
+        <h2>What I checked</h2>
+        <p>Focused tests covered confirmation timing, rejected duplicates, draft save failures, customer restoration, and session cleanup.</p>
+        <p><a href="https://play.google.com/store/apps/details?id=com.sp360.orderplus&amp;hl=en_IN">View OrderPlus on Google Play</a></p>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <a href="../../#work">Back to selected work</a>
+    </footer>
+  </body>
+</html>

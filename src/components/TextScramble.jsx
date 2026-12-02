@@ -1,64 +1,36 @@
-/* eslint-disable no-unused-vars */
-import React, { useState, useEffect } from 'react';
-// const chars = '&#*+%?£@§$';
+import { useEffect, useState } from 'react'
 
+const name = 'Jignesh'
+const symbols = '&#*+%?@§$'
 
-const TextScramble = () => {
-  const [display, setDisplay] = useState('');
-  const finalText = 'Jignesh';
-  // const chars = '!<>-_\\/[]{}—=+*^?#________';
-  // const chars = '&#*+%?£@§$';
-  // const chars = '4a69676e657368';
-  const chars = '&#*+%?£@§$€£¥₣₹';
-  // const chars = '§$€£¥₣₹';
-
+export default function TextScramble() {
+  const [display, setDisplay] = useState(name)
 
   useEffect(() => {
-    let timeout;
-    let currentIndex = 0;
-    let iteration = 0;
-    let interval = null;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const scramble = () => {
-      if (currentIndex <= finalText.length) {
-        setDisplay(prev => {
-          const scrambled = [...finalText]
-            .map((char, index) => {
-              if (index < currentIndex) {
-                return finalText[index];
-              }
-              return chars[Math.floor(Math.random() * chars.length)];
-            })
-            .join('');
-          return scrambled;
-        });
-
-        if (iteration >= 4) {
-          currentIndex++;
-          iteration = 0;
-        }
-        iteration++;
-      } else {
-        clearInterval(interval);
+    let step = 0
+    const animation = window.setInterval(() => {
+      const revealed = Math.floor(step / 4)
+      if (revealed >= name.length) {
+        setDisplay(name)
+        window.clearInterval(animation)
+        return
       }
-    };
 
-    // Start the animation
-    interval = setInterval(scramble, 30);
+      setDisplay([...name].map((letter, index) => (
+        index < revealed ? letter : symbols[Math.floor(Math.random() * symbols.length)]
+      )).join(''))
+      step += 1
+    }, 28)
 
-    // Cleanup
-    return () => {
-      clearInterval(interval);
-      clearTimeout(timeout);
-    };
-  }, [finalText]);
+    return () => window.clearInterval(animation)
+  }, [])
 
   return (
-    <span className="font-mono text-4xl md:text-5xl lg:text-6xl font-bold">
-      {display}
+    <span className="scrambled-name">
+      <span className="visually-hidden">{name}</span>
+      <span aria-hidden="true">{display}</span>
     </span>
-  );
-};
-
-
-export default TextScramble;
+  )
+}

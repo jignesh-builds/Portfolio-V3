@@ -1,14 +1,5 @@
-// import { useState } from 'react'
-// import './App.css'
-import PortfolioTwo from './components/PortfolioTwo'
+import Portfolio from './components/Portfolio'
 
-function App() {
-  return (
-    // <Index />
-    <PortfolioTwo />
-    //   {/* <PortfolioTwo /> */}
-
-  )
+export default function App() {
+  return <Portfolio />
 }
-
-export default App
